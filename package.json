@@ -1,15 +1,42 @@
 {
   "name": "start-repo",
   "version": "1.0.0",
-  "description": "starter repo for node",
-  "main": "index.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+  "description": "Dependency-free Base58 encoding and decoding for TypeScript and JavaScript",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
   },
-  "keywords": [],
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "check": "biome check .",
+    "check:fix": "biome check --write .",
+    "test": "npm run build && node --test",
+    "prepack": "npm run build",
+    "prepublishOnly": "npm run check && npm test"
+  },
+  "keywords": [
+    "base58",
+    "encoding",
+    "typescript"
+  ],
   "author": "",
   "license": "ISC",
   "devDependencies": {
-    "esbuild": "^0.28.2"
+    "@biomejs/biome": "^2.5.8",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.0.2"
   }
 }
